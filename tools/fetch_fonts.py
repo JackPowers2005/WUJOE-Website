@@ -16,19 +16,17 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 # only the weights styles.css actually uses
 CSS_URL = ("https://fonts.googleapis.com/css2"
-           "?family=Caveat:wght@500"
-           "&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500"
+           "?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500"
            "&family=Inter:wght@400;500;600"
            "&display=swap")
 # English text plus the Greek deltas/alpha in the stablecoin paper.
 # latin-ext would triple the payload for accents the site never uses.
 KEEP = {"latin", "greek"}
-NO_GREEK = {"Caveat"}          # one handwritten caption; latin is enough
 
 
 def get(url, binary=False):
-    r = subprocess.run(["curl", "-sS", "-m", "40", "-A", UA, url],
-                       capture_output=True, check=True)
+    r = subprocess.run(["curl", "-sSf", "-m", "40", "-A", UA, url],
+                       stdout=subprocess.PIPE, check=True)
     return r.stdout if binary else r.stdout.decode()
 
 
@@ -40,9 +38,8 @@ def main():
         if subset not in KEEP:
             continue
         fam = re.search(r"font-family:\s*'([^']+)'", block).group(1)
-        if subset == "greek" and fam in NO_GREEK:
-            continue
-        m = re.search(r'url\((https://fonts\.gstatic\.com[^)]+\.woff2)\)', block)
+        # some replies name the files /s/….woff2, others /l/font?kit=…
+        m = re.search(r"url\((https://fonts\.gstatic\.com/[^)]+)\)(?= format\('woff2'\))", block)
         if not m:
             continue
         data = get(m.group(1), binary=True)
@@ -53,6 +50,8 @@ def main():
         print(f"  {fam:14} {sty:7} {wgt}  {subset:6} {len(data)/1024:6.1f} KB")
         out.append(block.replace(m.group(0), f"url({uri})"))
 
+    if not out:
+        raise SystemExit("fetch_fonts.py: no usable fonts in Google's reply, so fonts.css was not written")
     open(OUT, "w", encoding="utf-8").write("\n".join(out))
     print(f"\n{len(out)} faces, {total/1024:.0f} KB raw -> {OUT}")
 

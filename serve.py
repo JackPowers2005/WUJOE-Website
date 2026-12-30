@@ -24,7 +24,6 @@ import functools
 import hashlib
 import io
 import os
-import posixpath
 import re
 import sys
 import urllib.parse
@@ -48,7 +47,7 @@ def _default_site():
 
 SITE = sys.argv[2] if len(sys.argv) > 2 else _default_site()
 
-HREF = re.compile(rb'href="([^"]+\.html)((?:#[^"]*)?)"')
+HREF = re.compile(rb'href="([^"?#]+\.html)(\?[^"#]*)?(#[^"]*)?"')
 
 
 def _hash(path):
@@ -65,14 +64,14 @@ class FreshHandler(SimpleHTTPRequestHandler):
 
     def _stamp(self, body, page_dir):
         def rep(m):
-            target, frag = m.group(1).decode(), m.group(2).decode()
+            target, query, frag = ((g or b"").decode() for g in m.groups())
             if target.startswith(("http", "mailto:", "//", "data:")):
                 return m.group(0)
-            clean = target.split("?", 1)[0]
-            path = os.path.normpath(os.path.join(page_dir, clean))
+            path = os.path.normpath(os.path.join(page_dir, target))
             if not (path.startswith(SITE) and os.path.isfile(path)):
                 return m.group(0)
-            return ('href="%s?b=%s%s"' % (clean, _hash(path), frag)).encode()
+            query = query + "&amp;b=" if query else "?b="
+            return ('href="%s%s%s%s"' % (target, query, _hash(path), frag)).encode()
         return HREF.sub(rep, body)
 
     def send_head(self):

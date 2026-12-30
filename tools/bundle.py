@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Bundle the multi-page WUJOE site into one self-contained HTML file.
 
-An Artifact is a single file at a single URL, so the 7 pages become hash
-routes behind one shared nav and footer. Everything is inlined: the
-stylesheet, the fonts (see fetch_fonts.py) and every image as a data URI.
+An Artifact is a single file at a single URL, so every page becomes a hash
+route behind one shared nav and footer. Everything is inlined: the stylesheet,
+the scripts, the fonts (see fetch_fonts.py) and every image as a data URI.
 
     python3 fetch_fonts.py    # once, writes fonts.css
     python3 bundle.py         # writes wujoe-share.html
 
 Then publish wujoe-share.html as an Artifact, passing the existing URL so the
-link stays the same.
+link stays the same. Publishing adds the doctype and <head>, so the file itself
+has none.
 """
 import base64, io, os, re
 from PIL import Image
@@ -41,28 +42,19 @@ ROUTES = [                       # slug, source file, nav label it activates
     ("home",       "index.html",                                     "Home"),
     ("articles",   "articles.html",                                  "Articles"),
     ("leadership", "leadership.html",                                "Leadership"),
+    ("zoning",     "articles/stl-zoning-reform.html",                "Articles"),
+    ("ai-jobs",    "articles/ai-knowledge-workers.html",             "Articles"),
     ("stablecoin", "articles/stablecoin-digital-dollarization.html", "Articles"),
     ("ai",         "articles/ai-midwestern-markets.html",            "Articles"),
     # TEMPORARILY WITHDRAWN -- the school-funding review is not published on the
-    # site right now; re-enable this route (and the two link entries below) when
-    # the authors finish their revision.
+    # site right now; re-enable this route when the authors finish their
+    # revision.
     # ("schools",    "articles/stl-school-funding.html",               "Articles"),
     ("hb3231",     "articles/hb3231-st-louis.html",                  "Articles"),
 ]
-LINKMAP = {
-    "index.html": "#/home", "articles.html": "#/articles", "leadership.html": "#/leadership",
-    "articles/stablecoin-digital-dollarization.html": "#/stablecoin",
-    "articles/ai-midwestern-markets.html": "#/ai",
-    # "articles/stl-school-funding.html": "#/schools",   # TEMPORARILY WITHDRAWN
-    "articles/hb3231-st-louis.html": "#/hb3231",
-    "stablecoin-digital-dollarization.html": "#/stablecoin",
-    "ai-midwestern-markets.html": "#/ai",
-    # "stl-school-funding.html": "#/schools",            # TEMPORARILY WITHDRAWN
-    "hb3231-st-louis.html": "#/hb3231",
-}
-LINK_KEYS = sorted(LINKMAP, key=len, reverse=True)   # "articles/x.html" before "articles.html"
+SLUGS = {os.path.basename(path): slug for slug, path, _ in ROUTES}
 
-MAXW = {"team": 620, "figs": 1000, "photo": 1200}
+MAXW = {"team": 620, "figs": 1000, "photo": 2100}
 _cache = {}
 
 
@@ -76,7 +68,7 @@ def data_uri(rel):
     else:
         im = Image.open(path)
         cap = (MAXW["team"] if "/team/" in rel
-               else MAXW["figs"] if re.search(r"(fig\d|topics)", rel)
+               else MAXW["figs"] if re.search(r"fig\d", rel)
                else MAXW["photo"])
         if im.width > cap:
             im = im.resize((cap, round(im.height * cap / im.width)), Image.LANCZOS)
@@ -108,295 +100,155 @@ def inline_images(html):
     return re.sub(r'(src=")((?:\.\./)?assets/[^"]+)(")', rep, html)
 
 
-def namespace_ids(html, slug):
-    """Both papers use #introduction/#conclusion/#references and every page has
-    #main. Prefix ids per route so they stay unique, and send in-page anchors
-    through the router instead of the browser's native (now broken) jump."""
-    html = re.sub(r'\bid="([^"]+)"', lambda m: f'id="{slug}-{m.group(1)}"', html)
-    html = re.sub(r'href="#([^"/][^"]*)"', lambda m: f'href="#/{slug}|{m.group(1)}"', html)
-    # SVG paint servers and aria references point at ids too, so they have to
-    # follow the rename or the hero chart loses its gradient fill.
-    html = re.sub(r'url\(#([^)]+)\)', lambda m: f'url(#{slug}-{m.group(1)})', html)
-    html = re.sub(r'aria-labelledby="([^"]+)"',
-                  lambda m: 'aria-labelledby="' + ' '.join(slug + '-' + t for t in m.group(1).split()) + '"',
-                  html)
-    return html
+def route_links(html, slug):
+    """Send every link to one of our own pages through the router.
 
-
-def rewrite_links(html):
+    "#about" on the home page becomes "#/home|about", and
+    "articles.html?topic=fiscal#results" becomes "#/articles?topic=fiscal|results".
+    """
     def rep(m):
-        raw = m.group(1)
-        if raw.startswith(("http", "mailto:", "#", "data:")):
+        page, query, section = m.group(1), m.group(2) or "", m.group(3)
+        to = SLUGS.get(os.path.basename(page)) if page else slug
+        if to is None:
             return m.group(0)
-        base, _, frag = raw.partition("#")
-        base = re.sub(r"^\.\./", "", base)
-        for k in LINK_KEYS:
-            if base == k:
-                return 'href="' + LINKMAP[k] + (("|" + frag) if frag else "") + '"'
-        return m.group(0)
-    return re.sub(r'href="([^"]+)"', rep, html)
+        return f'href="#/{to}{query}{"|" + section if section else ""}"'
+    return re.sub(r'href="([\w./-]*)(\?[^"#]*)?(?:#([^"]*))?"', rep, html)
 
 
-JS = r"""
+def route_ids(html, slug):
+    """Pages share ids (every one has #main, both papers #introduction), so put
+    the route in front of each, in the form route_links writes. An anchor then
+    still names its target exactly."""
+    html = re.sub(r'(\sid=")', rf"\1/{slug}|", html)
+    return html.replace("url(#", f"url(#/{slug}|")    # the hero drawing's mask and gradients
+
+
+ROUTER = r"""// Hash routing for the single-file copy. The site's own scripts run unchanged;
+// this only decides which page shows and where on it to land.
 (function () {
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var routes = [].slice.call(document.querySelectorAll('.route'));
+  var routes = [].slice.call(document.querySelectorAll(".route"));
+  var archive = document.querySelector('.route[data-route="articles"]');
+  var lightbox = document.getElementById("lightbox");
+  var current = null;
 
-  var toggle = document.querySelector('.nav-toggle'), links = document.querySelector('.nav-links');
-  function setMenu(o){ links.classList.toggle('open', o);
-    toggle.setAttribute('aria-expanded', o?'true':'false');
-    toggle.setAttribute('aria-label', o?'Close menu':'Menu'); }
-  toggle.addEventListener('click', function(){ setMenu(!links.classList.contains('open')); });
-  links.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') setMenu(false); });
+  // script.js reads the archive's search from the address only once, as it starts
+  var search = function (query) {
+    var params = new URLSearchParams(query);
+    var pills = [].slice.call(archive.querySelectorAll(".filter-pill"));
+    var pill = pills.filter(function (p) { return p.dataset.filter === params.get("topic"); })[0];
+    archive.querySelector(".search input").value = params.get("q") || "";
+    (pill || pills[0]).click();
+  };
 
-  var nav = document.querySelector('.nav');
-  var topBtn = document.createElement('button');
-  topBtn.className = 'back-to-top'; topBtn.setAttribute('aria-label','Back to top');
-  topBtn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
-  document.body.appendChild(topBtn);
-  topBtn.addEventListener('click', function(){ scrollTo({top:0, behavior: reduce?'auto':'smooth'}); });
-  addEventListener('scroll', function(){
-    nav.classList.toggle('is-scrolled', scrollY > 40);
-    topBtn.classList.toggle('show', scrollY > innerHeight * 0.85);
-  }, {passive:true});
+  // Images decode after a page is shown, which changes its height and drops an
+  // early scroll. Keep re-anchoring until the target holds still, or we run out
+  // of patience. setTimeout, not rAF: rAF is paused in a background tab, so a
+  // link opened in one would never reach its section.
+  var settle = function (target) {
+    var last = null, tries = 0;
+    target.classList.remove("reveal");   // its entrance would shift where it measures
+    (function again() {
+      target.scrollIntoView({ behavior: "instant" });
+      if (window.scrollY === last && tries > 1) return;
+      last = window.scrollY;
+      if (++tries < 14) setTimeout(again, 120);
+    })();
+  };
 
-  function reveals(root){
-    var els = [].slice.call(root.querySelectorAll('.reveal, .reveal-stagger'));
-    if (!('IntersectionObserver' in window)) { els.forEach(function(e){e.classList.add('is-in');}); return; }
-    var io = new IntersectionObserver(function(en){
-      en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('is-in'); io.unobserve(x.target); } });
-    }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
-    els.forEach(function(e){ io.observe(e); });
-    var vh = innerHeight;
-    els.forEach(function(e){ var r = e.getBoundingClientRect();
-      if (r.top < vh && r.bottom > 0) { e.classList.add('is-in'); io.unobserve(e); } });
-  }
+  var show = function () {
+    // "#/articles?topic=fiscal|results": a page, then maybe a search and a section
+    var at = location.hash.match(/^#\/([^?|]+)(\?[^|]*)?(\|.+)?$/) || [];
+    var route = routes.filter(function (r) { return r.dataset.route === at[1]; })[0] || routes[0];
+    var arriving = route !== current;
 
-  function filters(root){
-    var pills = root.querySelectorAll('.filter-pill'),
-        cards = root.querySelectorAll('[data-categories]'),
-        gallery = root.querySelector('.gallery');
-    if (!pills.length || !gallery || root.dataset.filtersReady) return;
-    root.dataset.filtersReady = '1';
-    pills.forEach(function(b){
-      var cat = b.dataset.filter, n = 0;
-      cards.forEach(function(c){
-        var l = (c.dataset.categories||'').split(',').map(function(s){return s.trim();});
-        if (cat === 'all' || l.indexOf(cat) !== -1) n++;
+    if (arriving) {
+      if (lightbox.classList.contains("open")) lightbox.click();
+      routes.forEach(function (r) { r.hidden = r !== route; });
+      document.querySelectorAll(".nav-links a").forEach(function (a) {
+        a.classList.toggle("active", a.textContent === route.dataset.nav);
+        if (a.hash === "#/" + route.dataset.route) a.setAttribute("aria-current", "page");
+        else a.removeAttribute("aria-current");
       });
-      var badge = document.createElement('span');
-      badge.className = 'count'; badge.textContent = n; b.appendChild(badge);
-      b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false');
-    });
-    var empty = document.createElement('div');
-    empty.className = 'gallery-empty'; empty.hidden = true;
-    empty.innerHTML = '<h3>Nothing in this section yet.</h3><p>Browse the full archive instead.</p>' +
-      '<button type="button" class="btn btn-ghost">Show all articles</button>';
-    gallery.appendChild(empty);
-    empty.querySelector('button').addEventListener('click', function(){
-      root.querySelector('.filter-pill[data-filter="all"]').click(); });
-    pills.forEach(function(b){
-      b.addEventListener('click', function(){
-        pills.forEach(function(p){ p.classList.remove('active'); p.setAttribute('aria-pressed','false'); });
-        b.classList.add('active'); b.setAttribute('aria-pressed','true');
-        var cat = b.dataset.filter, shown = 0;
-        cards.forEach(function(c){
-          var l = (c.dataset.categories||'').split(',').map(function(s){return s.trim();});
-          var hit = cat === 'all' || l.indexOf(cat) !== -1;
-          c.style.display = hit ? '' : 'none';
-          c.classList.remove('filter-in');
-          if (hit) { shown++; void c.offsetWidth; c.classList.add('filter-in'); }
-        });
-        empty.hidden = shown !== 0;
-      });
-    });
-  }
-
-  var tocObs = null;
-  function toc(root){
-    if (tocObs) { tocObs.disconnect(); tocObs = null; }
-    var tocEl = root.querySelector('.paper-toc');
-    if (!tocEl) return;
-    var slug = root.id.replace('route-','');
-    var anchors = [].slice.call(tocEl.querySelectorAll('a'));
-    var secs = anchors.map(function(a){
-      return document.getElementById(slug + '-' + a.getAttribute('href').split('|').pop());
-    });
-    var visible = new Set();
-    tocObs = new IntersectionObserver(function(en){
-      en.forEach(function(x){ x.isIntersecting ? visible.add(x.target) : visible.delete(x.target); });
-      var best = null;
-      secs.forEach(function(s){ if (s && visible.has(s) && !best) best = s; });
-      if (best) anchors.forEach(function(a, i){ a.classList.toggle('active', secs[i] === best); });
-    }, {rootMargin:'-90px 0px -55% 0px'});
-    secs.forEach(function(s){ if (s) tocObs.observe(s); });
-  }
-
-  var lb = document.getElementById('lightbox');
-  if (lb) {
-    var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb-caption');
-    var close = function(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); };
-    document.addEventListener('click', function(e){
-      var fig = e.target.closest('.figure .frame img');
-      if (fig) { lbImg.src = fig.src; lbImg.alt = fig.alt || '';
-        var cap = fig.closest('figure') && fig.closest('figure').querySelector('figcaption');
-        lbCap.textContent = cap ? cap.textContent.trim() : '';
-        lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); return; }
-      if (e.target.closest('.lb-close') || e.target === lb) close();
-    });
-    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
-  }
-
-  // ---- Homepage entrance (mirrors script.js on the real site).
-  // The animations live in CSS and start on their own; this only splits the
-  // heading. Anything that throws still reveals it, and a CSS failsafe covers
-  // the case where this never runs. ----
-  var introDone = false;
-  function heroIntro(root){
-    if (introDone) return;
-    introDone = true;
-    var hero = root.querySelector('.hero');
-    var title = hero && hero.querySelector('.hero-title');
-    if (!title) return;
-
-    if (reduce) return;                       // leave it as plain text
-
-    try {
-      [].slice.call(hero.querySelectorAll('.reveal, .reveal-stagger')).forEach(function(el){
-        el.classList.remove('reveal');
-        el.classList.remove('reveal-stagger');
-        el.classList.add('is-in');
-      });
-      title.setAttribute('aria-label', title.textContent.replace(/\s+/g, ' ').trim());
-
-      var order = [];
-      var split = function(node, cls){
-        var parts = cls === 'l' ? node.textContent.split('') : node.textContent.split(/(\s+)/);
-        var frag = document.createDocumentFragment();
-        parts.forEach(function(part){
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-          var outer = document.createElement('span'); outer.className = cls;
-          var inner = document.createElement('span'); inner.textContent = part;
-          outer.appendChild(inner); frag.appendChild(outer);
-          order.push({ el: inner, type: cls });
-        });
-        node.parentNode.replaceChild(frag, node);
-      };
-      var walk = function(el, cls){
-        [].slice.call(el.childNodes).forEach(function(n){
-          if (n.nodeType === 3 && n.textContent.trim()) split(n, cls);
-          else if (n.nodeType === 1) {
-            walk(n, (n.className && String(n.className).indexOf('gold-accent') > -1) ? 'l' : cls);
-          }
-        });
-      };
-      walk(title, 'w');
-
-      var t = 120;
-      order.forEach(function(item, i){
-        if (i > 0) t += item.type === 'l' ? 26 : 55;
-        item.el.style.animationDelay = t + 'ms';
-      });
-      title.classList.add('is-split');
-    } catch (e) {
-      // Splitting failed; the heading is untouched and still readable.
+      document.querySelector(".skip-link").href = "#/" + route.dataset.route + "|main";
+      current = route;
     }
-  }
 
-  function show(slug, frag){
-    var el = document.getElementById('route-' + slug) || routes[0];
-    routes.forEach(function(r){ r.hidden = (r !== el); });
-    document.querySelectorAll('.nav-links a').forEach(function(a){
-      var on = a.textContent.trim() === el.dataset.nav;
-      a.classList.toggle('active', on);
-      on ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current');
-    });
-    reveals(el); filters(el); toc(el);
-    if (slug === 'home') heroIntro(el);
-    if (frag) {
-      var t = document.getElementById(slug + '-' + frag);
-      if (t) {
-        // Images decode after the route is shown, which changes the document
-        // height and drops an early scroll. Keep re-anchoring until the
-        // target's position holds still twice, or we run out of patience.
-        var last = null, tries = 0;
-        var settle = function(){
-          t.scrollIntoView();
-          var top = Math.round(t.getBoundingClientRect().top);
-          if (top === last && tries > 1) return;
-          last = top;
-          if (++tries < 14) setTimeout(settle, 120);
-        };
-        // setTimeout, not rAF: rAF is paused in a background tab, so a
-        // link opened in one would never scroll to its section.
-        setTimeout(settle, 0);
-        return;
-      }
+    if (at[2] && route === archive) {
+      search(at[2]);
+      // script.js keeps the search after the "?". Left here as well, this copy of
+      // it would undo a later choice on reload.
+      try {
+        history.replaceState(null, "", location.pathname + location.search + "#/articles" + (at[3] || ""));
+      } catch (e) { /* a sandboxed frame has no address to change */ }
     }
-    scrollTo(0, 0);
-  }
-  function route(){
-    var parts = location.hash.replace(/^#\/?/, '').split('|');
-    show(parts[0] || 'home', parts[1]);
-  }
-  addEventListener('hashchange', route);
-  route();
+
+    var target = at[3] && document.getElementById("/" + at[1] + at[3]);
+    if (target && arriving) settle(target);
+    else if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: arriving ? "instant" : "auto" });
+
+    // The contents list follows scrolling, and arriving at the top may not scroll
+    if (arriving) window.dispatchEvent(new Event("scroll"));
+  };
+
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest('a[href^="#/"]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;   // it opens in a new tab or window
+    // A plain link to the archive opens it afresh, as loading its page would
+    if (link.hash === "#/articles") search("");
+    // A link to where the reader already is changes no hash, so no event follows
+    if (link.hash === location.hash) show();
+  });
+
+  // The home page search. Listening for the button's click covers the Enter key
+  // too, and still works in a frame that is not allowed to submit forms.
+  var form = document.querySelector(".hero .search");
+  form.querySelector("button").addEventListener("click", function (e) {
+    e.preventDefault();
+    location.hash = "/articles?" + new URLSearchParams(new FormData(form)) + "|results";
+  });
+
+  window.addEventListener("hashchange", show);
+  show();
 })();
 """
 
 
+def read(rel):
+    with open(os.path.join(SITE, rel), encoding="utf-8") as f:
+        return f.read()
+
+
 def build():
-    fonts = open(os.path.join(HERE, "fonts.css"), encoding="utf-8").read()
-    css = open(os.path.join(SITE, "styles.css"), encoding="utf-8").read()
-    src0 = open(os.path.join(SITE, "index.html"), encoding="utf-8").read()
+    with open(os.path.join(HERE, "fonts.css"), encoding="utf-8") as f:
+        fonts = f.read()
 
-    nav = rewrite_links(re.search(r'(  <header class="nav">.*?</header>)', src0, re.S).group(1))
-    footer = rewrite_links(re.search(r'(  <footer class="footer">.*?</footer>)', src0, re.S).group(1))
+    # The nav and footer are the home page's, shared by every route
+    home = drop_withdrawn(read("index.html"))
+    top = home[home.index("<body>") + len("<body>"):home.index("<main ")]
+    top = top.replace(' class="active" aria-current="page"', "")    # the router marks the current page
+    footer = home[home.index("<!-- Footer -->"):home.index("</body>")]
 
-    routes_html, lightbox = [], ""
-    for slug, f, label in ROUTES:
+    routes = []
+    for slug, path, label in ROUTES:
         print(f"  route /{slug}")
-        s = open(os.path.join(SITE, f), encoding="utf-8").read()
-        body = s[s.find("</header>") + len("</header>"): s.find("<!-- Footer -->")]
-        if not lightbox:
-            m = re.search(r'(  <div class="lightbox".*?</div>\s*</figure>\s*</div>)', s, re.S)
-            if m:
-                lightbox = m.group(1)
-        body = body.replace(' loading="lazy"', '')   # data URIs; lazy only hides layout height
-        body = rewrite_links(inline_images(namespace_ids(drop_withdrawn(body), slug)))
-        routes_html.append(
-            f'<div class="route" id="route-{slug}" data-nav="{label}" hidden>\n{body}\n</div>')
+        page = drop_withdrawn(read(path))
+        main = page[page.index("<main "):page.index("</main>") + len("</main>")]
+        main = main.replace("<main ", f'<main class="route" data-route="{slug}" data-nav="{label}" hidden ', 1)
+        main = main.replace(' loading="lazy"', "")    # data URIs; lazy only hides layout height
+        routes.append(inline_images(route_links(route_ids(main, slug), slug)))
 
-    nav, footer = inline_images(drop_withdrawn(nav)), inline_images(drop_withdrawn(footer))
-
-    doc = f"""<style>
-{fonts}
-
-{css}
-/* --- bundle-only: single-file routing --- */
-.route[hidden] {{ display: none; }}
-html {{ scroll-behavior: auto; }}
-</style>
-
-<script>document.documentElement.classList.add('intro');</script>
-
-<a class="skip-link" href="#main">Skip to content</a>
-
-{nav}
-
-<main id="main">
-{chr(10).join(routes_html)}
-</main>
-
-{footer}
-
-{lightbox}
-
-<script>{JS}</script>
-"""
-    open(OUT, "w", encoding="utf-8").write(doc)
+    scripts = (read("script.js"), read("articles/paper.js"), ROUTER)
+    doc = "\n".join([
+        f"<style>\n{fonts}\n\n{read('styles.css')}</style>",
+        '<noscript><style>.route[data-route="home"] { display: block !important; }</style></noscript>',
+        route_links(top, "home"),
+        *routes,
+        route_links(footer, "home"),
+        *(f"<script>\n{js}</script>" for js in scripts),
+    ]) + "\n"
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(doc)
     print(f"\nbundle: {OUT}  {os.path.getsize(OUT)/1024/1024:.2f} MB")
 
 

@@ -5,26 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Articles - WUJOE</title>
   <meta name="description" content="Browse reviews and essays from the Washington University Journal of Economics, covering the St. Louis economy, fiscal and monetary policy, labor markets, and banking." />
-  <!-- Link preview (LinkedIn, Slack, iMessage). After deploying, swap the two
-       image paths below for the absolute URL, e.g. https://your-domain/assets/og-cover.png -->
+  <!-- Link preview (LinkedIn, Slack, iMessage). They need the image's full address -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="WashU Journal of Economics" />
   <meta property="og:title" content="Articles - WUJOE" />
   <meta property="og:description" content="Browse reviews and essays from the Washington University Journal of Economics, covering the St. Louis economy, fiscal and monetary policy, labor markets, and banking." />
-  <meta property="og:image" content="assets/og-cover.png" />
+  <meta property="og:image" content="https://www.wujoe.org/assets/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="WashU Journal of Economics" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Articles - WUJOE" />
   <meta name="twitter:description" content="Browse reviews and essays from the Washington University Journal of Economics, covering the St. Louis economy, fiscal and monetary policy, labor markets, and banking." />
-  <meta name="twitter:image" content="assets/og-cover.png" />
+  <meta name="twitter:image" content="https://www.wujoe.org/assets/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=71347a96" />
+  <link rel="stylesheet" href="styles.css?v=22be9902" />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
-  <script src="script.js?v=c184b61f" defer></script>
+  <script src="script.js?v=fd86ca5a" defer></script>
 </head>
 <body>
 
@@ -36,7 +35,7 @@
   <!-- Navigation -->
   <header class="nav">
     <div class="container nav-inner">
-      <a href="index.html" class="brand" aria-label="Washington University Journal of Economics - Home">
+      <a href="index.html" class="brand" aria-label="WashU Journal of Economics - Home">
         <svg class="brand-marks" viewBox="0 0 571 635" fill="none" aria-hidden="true">
           <g fill="none" stroke-width="30" stroke-linecap="square" stroke-linejoin="miter">
             <path class="mk-gold" d="M205 208 L18 323 L171 403"/>
@@ -50,123 +49,157 @@
           <span class="b-econ">Economics</span>
         </span>
       </a>
-      <nav>
-        <ul class="nav-links">
+      <nav aria-label="Main">
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-menu">
           <li><a href="index.html">Home</a></li>
           <li><a href="articles.html" class="active" aria-current="page">Articles</a></li>
+          <li><a href="index.html#about">About</a></li>
           <li><a href="leadership.html">Leadership</a></li>
         </ul>
       </nav>
-      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
     </div>
   </header>
 
-  <!-- Page header -->
-  <section class="page-header" id="main">
-    <div class="container">
-      <span class="eyebrow">The Archive</span>
-      <h1 style="margin-top: 0.85rem;">Reviews on the state of the macroeconomy.</h1>
-      <p class="lede">
-        Every essay, review, and outlook the Journal has published. Filter by section or browse the full archive.
-      </p>
-    </div>
-  </section>
+  <main id="main">
 
-  <section class="section">
-    <div class="container">
-      <div class="filters reveal">
-        <button class="filter-pill active" data-filter="all">All articles</button>
-        <button class="filter-pill" data-filter="stlouis">St. Louis Economy</button>
-        <button class="filter-pill" data-filter="monetary">Monetary Policy</button>
-        <button class="filter-pill" data-filter="fiscal">Fiscal Policy</button>
-        <button class="filter-pill" data-filter="labor">Labor Markets</button>
-        <button class="filter-pill" data-filter="banking">Banking and Finance</button>
-        <button class="filter-pill" data-filter="inflation">Inflation</button>
+    <!-- Page header -->
+    <section class="page-header on-navy">
+      <div class="container">
+        <span class="eyebrow">The Archive</span>
+        <h1>Reviews on the state of the macroeconomy.</h1>
+        <div class="rule" aria-hidden="true"><span></span></div>
+        <p class="lede">
+          Every essay, review, and outlook the Journal has published. Search by keyword, filter by topic, or browse the full archive.
+        </p>
+        <form class="search search-solo" action="articles.html" method="get" role="search">
+          <label class="field">
+            <span class="field-label">Keyword</span>
+            <input type="search" name="q" placeholder="Title, author, or subject" autocomplete="off" />
+          </label>
+          <button class="btn" type="submit">Search</button>
+        </form>
       </div>
+    </section>
 
-      <div class="gallery reveal-stagger">
+    <!-- Topic filters and results -->
+    <section class="section section-archive" id="results">
+      <div class="container">
+        <h2 class="sr-only">All reviews</h2>
+        <div class="filters" role="group" aria-label="Filter by topic">
+          <button type="button" class="filter-pill active" data-filter="all">All articles</button>
+          <button type="button" class="filter-pill" data-filter="stlouis">St.&nbsp;Louis Economy</button>
+          <button type="button" class="filter-pill" data-filter="fiscal">Fiscal Policy</button>
+          <button type="button" class="filter-pill" data-filter="monetary">Monetary Policy</button>
+          <button type="button" class="filter-pill" data-filter="labor">Labor Markets</button>
+          <button type="button" class="filter-pill" data-filter="banking">Banking and Finance</button>
+          <button type="button" class="filter-pill" data-filter="inflation">Inflation</button>
+        </div>
 
-        <a href="articles/hb3231-st-louis.html" class="article-card" data-categories="stlouis,fiscal">
-          <div class="thumb">
-            <img src="assets/topics/hb3231.jpg?v=6cee1e7c" alt="The downtown St. Louis skyline at sunset, with the Gateway Arch rising behind the office towers and a wooded ridge in the foreground" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="tag">St. Louis Economy</span>
-            <h3>The Space and Place of St. Louis: The Economic Impact of HB 3231</h3>
-            <p class="excerpt">Suri Li and Harper Rowden evaluate Missouri House Bill 3231, drawing on revitalization case studies from Omaha and Des Moines as parallels for St. Louis.</p>
-            <p class="byline">
-              <span class="author">Suri Li and Harper Rowden</span>
-              <span class="dot"></span>
-              <span>May 31, 2026</span>
-            </p>
-          </div>
-        </a>
+        <p class="results-status" role="status"></p>
 
-        <!-- TEMPORARILY WITHDRAWN from the site at the authors' request, pending a more thorough revision. The article itself is untouched at articles/stl-school-funding.html. To restore, delete this comment wrapper (search: TEMPORARILY WITHDRAWN).
-        <a href="articles/stl-school-funding.html" class="article-card" data-categories="stlouis,fiscal">
-          <div class="thumb">
-            <img src="assets/topics/school-funding.jpg?v=7b87e75f" alt="Illustration of a one-room schoolhouse used as a coin bank, with a coin dropping into a slot in its roof" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="tag">St. Louis Economy</span>
-            <h3>Fragmented Governance and School Funding Inequality in St. Louis</h3>
-            <p class="excerpt">Governmental fragmentation, racial segregation, and unequal local, state, and federal funding leave St. Louis districts deeply unequal—and a merger alone would not close the gap.</p>
-            <p class="byline">
-              <span class="author">Oleks Zolochevskyi and Nikki Zheng</span>
-              <span class="dot"></span>
-              <span>May 17, 2026</span>
-            </p>
-          </div>
-        </a>
-        -->
+        <!-- data-keywords: the article's keywords, so search finds it by subject -->
+        <div class="gallery reveal-stagger">
 
-        <a href="articles/stablecoin-digital-dollarization.html" class="article-card" data-categories="monetary,banking,inflation">
-          <div class="thumb">
-            <img src="assets/topics/stablecoin.jpg?v=3f3365f6" alt="Illustration of a Tether stablecoin token balanced on a US dollar coin" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="tag">Crypto-Asset Economy</span>
-            <h3>The Advent of Digital Dollarization: Stablecoins, Foreign Economies, and Banking</h3>
-            <p class="excerpt">Jack Powers and John Haase test whether USD-pegged stablecoins are displacing the Naira, finding short-run effects on Nigerian inflation and only indirect pressure on banking deposits.</p>
-            <p class="byline">
-              <span class="author">Jack Powers and John Haase</span>
-              <span class="dot"></span>
-              <span>June 21, 2026</span>
-            </p>
-          </div>
-        </a>
+          <a href="articles/stl-zoning-reform.html" class="article-card" data-categories="stlouis" data-keywords="Zoning, Housing costs, Housing supply, Upzoning, Downzoning, Zoning Upgrade Plan, ZOUP, Harland Bartholomew, Shelley v. Kraemer, Minimum lot size, Parking minimums, ROAD to Housing Act, OConnor">
+            <div class="thumb">
+              <img src="assets/topics/stl-zoning-reform.jpg?v=aa98bb19" alt="Black-and-white photograph of a row of five three-story stone houses, taken between 1900 and 1920" loading="lazy" />
+              <span class="tag">St.&nbsp;Louis Economy</span>
+            </div>
+            <div class="body">
+              <h3>Zoning Reform and Housing Costs in St.&nbsp;Louis</h3>
+              <p class="excerpt">Economists broadly agree that restrictive zoning raises housing costs, but they disagree about how quickly reform can reverse the damage.</p>
+              <p class="byline">
+                <span class="author">Josh&nbsp;Goodglick, Peter&nbsp;Eiswert, Wesley&nbsp;Ng, Avery&nbsp;O'Connor, Elliot&nbsp;Perlis, and&nbsp;Bhavan&nbsp;Valavala</span>
+                <span class="date">December 2026</span>
+              </p>
+            </div>
+          </a>
 
-        <a href="articles/ai-midwestern-markets.html" class="article-card" data-categories="labor,fiscal">
-          <div class="thumb">
-            <img src="assets/topics/ai-midwest.jpg?v=e0f34d12" alt="Painting of a towering cumulonimbus storm cloud rising over flat Midwestern farmland, with ploughed furrows leading to a distant treeline" loading="lazy" />
-          </div>
-          <div class="body">
-            <span class="tag">Technology and Growth</span>
-            <h3>How the Midwest Economy Can Benefit From Artificial Intelligence</h3>
-            <p class="excerpt">AI's buildout is reshaping Midwestern labor and drawing over $149 billion in new investment. Sara Izhar and Josh Goodglick weigh automation fears against the region's opportunity.</p>
-            <p class="byline">
-              <span class="author">Sara Izhar and Josh Goodglick</span>
-              <span class="dot"></span>
-              <span>June 7, 2026</span>
-            </p>
-          </div>
-        </a>
+          <a href="articles/ai-knowledge-workers.html" class="article-card" data-categories="labor" data-keywords="Artificial intelligence, Knowledge workers, Payroll employment, Computing infrastructure, Utilities, Construction, Finance and insurance, FRED">
+            <div class="thumb">
+              <img src="assets/topics/ai-knowledge-workers.jpg?v=4c33c348" alt="A lone worker at a laptop in a large, dim, nearly empty office, beside a tall window" loading="lazy" />
+              <span class="tag">Labor Markets</span>
+            </div>
+            <div class="body">
+              <h3>Is AI hurting Knowledge Worker Employment?</h3>
+              <p class="excerpt">The impact of AI on the labor market is very complex, and looking at changes in overall employment across industries with varying exposure to AI only tells part of the story.</p>
+              <p class="byline">
+                <span class="author">Will&nbsp;Mairs, Yuridia&nbsp;Garcia, Sean&nbsp;Kim, Kallista&nbsp;Nguyen, Gavin&nbsp;Wang, and&nbsp;Nikki&nbsp;Zheng</span>
+                <span class="date">December 2026</span>
+              </p>
+            </div>
+          </a>
 
+          <a href="articles/stablecoin-digital-dollarization.html" class="article-card" data-categories="monetary,banking,inflation" data-keywords="Stablecoins, Digital dollarization, Nigeria, Granger causality, Banking deposits, Naira devaluation">
+            <div class="thumb">
+              <img src="assets/topics/stablecoin.jpg?v=3f3365f6" alt="Illustration of a Tether stablecoin token balanced on a US dollar coin" loading="lazy" />
+              <span class="tag">Crypto-Asset Economy</span>
+            </div>
+            <div class="body">
+              <h3>The Advent of Digital Dollarization: Stablecoins, Foreign Economies, and Banking</h3>
+              <p class="excerpt">Jack Powers and John Haase test whether USD-pegged stablecoins are displacing the Naira, finding short-run effects on Nigerian inflation and only indirect pressure on banking deposits.</p>
+              <p class="byline">
+                <span class="author">Jack Powers and John Haase</span>
+                <span class="date">June 21, 2026</span>
+              </p>
+            </div>
+          </a>
 
+          <a href="articles/ai-midwestern-markets.html" class="article-card" style="--zoom: 1.68; --focus: 50% 70%;" data-categories="labor,fiscal" data-keywords="Artificial intelligence, Midwest economy, Automation, Labor markets, Data centers, Public-private partnership">
+            <div class="thumb">
+              <img src="assets/topics/ai-midwest.jpg?v=e0f34d12" alt="Painting of a towering cumulonimbus storm cloud rising over flat Midwestern farmland, with ploughed furrows leading to a distant treeline" loading="lazy" />
+              <span class="tag">Technology and Growth</span>
+            </div>
+            <div class="body">
+              <h3>How the Midwest Economy Can Benefit From Artificial Intelligence</h3>
+              <p class="excerpt">AI's buildout is reshaping Midwestern labor and drawing over $149 billion in new investment. Sara Izhar and Josh Goodglick weigh automation fears against the region's opportunity.</p>
+              <p class="byline">
+                <span class="author">Sara Izhar and Josh Goodglick</span>
+                <span class="date">June 7, 2026</span>
+              </p>
+            </div>
+          </a>
 
+          <a href="articles/hb3231-st-louis.html" class="article-card" data-categories="stlouis,fiscal" data-keywords="Missouri House Bill 3231, HB3231, Taxation, Alonso-Muth-Mills model, Greater Des Moines Partnership, iHub">
+            <div class="thumb">
+              <img src="assets/topics/hb3231.jpg?v=6cee1e7c" alt="The downtown St. Louis skyline at sunset, with the Gateway Arch rising behind the office towers and a wooded ridge in the foreground" loading="lazy" />
+              <span class="tag">St.&nbsp;Louis Economy</span>
+            </div>
+            <div class="body">
+              <h3>The Space and Place of St.&nbsp;Louis: The Economic Impact of HB&nbsp;3231</h3>
+              <p class="excerpt">Suri Li and Harper Rowden evaluate Missouri House Bill 3231, drawing on revitalization case studies from Omaha and Des Moines as parallels for St.&nbsp;Louis.</p>
+              <p class="byline">
+                <span class="author">Suri Li and Harper Rowden</span>
+                <span class="date">May 31, 2026</span>
+              </p>
+            </div>
+          </a>
 
+          <!-- TEMPORARILY WITHDRAWN from the site at the authors' request, pending a more thorough revision. The article itself is untouched at articles/stl-school-funding.html. To restore, delete this comment wrapper (search: TEMPORARILY WITHDRAWN).
+          <a href="articles/stl-school-funding.html" class="article-card" data-categories="stlouis,fiscal" data-keywords="School finance, Governmental fragmentation, Missouri Foundation Formula, Educational equity, City-county merger">
+            <div class="thumb">
+              <img src="assets/topics/school-funding.jpg?v=7b87e75f" alt="Illustration of a one-room schoolhouse used as a coin bank, with a coin dropping into a slot in its roof" loading="lazy" />
+              <span class="tag">St. Louis Economy</span>
+            </div>
+            <div class="body">
+              <h3>Fragmented Governance and School Funding Inequality in St. Louis</h3>
+              <p class="excerpt">Governmental fragmentation, racial segregation, and unequal local, state, and federal funding leave St. Louis districts deeply unequal—and a merger alone would not close the gap.</p>
+              <p class="byline">
+                <span class="author">Oleks Zolochevskyi and Nikki Zheng</span>
+                <span class="date">May 17, 2026</span>
+              </p>
+            </div>
+          </a>
+          -->
 
-
-
-
-
-
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
@@ -187,21 +220,34 @@
               <span class="b-econ">Economics</span>
             </span>
           </a>
-          <p>An undergraduate review of the St. Louis, national, and international economy, published at Washington University in St. Louis since 2026.</p>
+          <p>An undergraduate review of the St.&nbsp;Louis, national, and international economy, published at Washington University in St.&nbsp;Louis since 2026.</p>
         </div>
         <div>
-          <h4>The Journal</h4>
+          <h2>Explore</h2>
           <ul>
+            <li><a href="index.html">Home</a></li>
             <li><a href="articles.html">All articles</a></li>
+            <li><a href="index.html#about">About the Journal</a></li>
             <li><a href="leadership.html">The team</a></li>
           </ul>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h2>Topics</h2>
+          <ul>
+            <li><a href="articles.html?topic=stlouis#results">St.&nbsp;Louis Economy</a></li>
+            <li><a href="articles.html?topic=fiscal#results">Fiscal Policy</a></li>
+            <li><a href="articles.html?topic=monetary#results">Monetary Policy</a></li>
+            <li><a href="articles.html?topic=labor#results">Labor Markets</a></li>
+            <li><a href="articles.html?topic=banking#results">Banking and Finance</a></li>
+            <li><a href="articles.html?topic=inflation#results">Inflation</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h2>Contact</h2>
           <ul>
             <li><a href="mailto:wujoe@wustl.edu">wujoe@wustl.edu</a></li>
             <li>School of Arts and Sciences</li>
-            <li>St. Louis, Missouri</li>
+            <li>St.&nbsp;Louis, Missouri</li>
           </ul>
         </div>
       </div>

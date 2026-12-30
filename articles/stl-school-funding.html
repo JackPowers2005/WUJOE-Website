@@ -5,26 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fragmented Governance and School Funding Inequality in St. Louis - WUJOE</title>
   <meta name="description" content="Oleks Zolochevskyi and Nikki Zheng examine how governmental fragmentation, racial segregation, and unequal local, state, and federal funding shape school inequality across St. Louis." />
-  <!-- Link preview (LinkedIn, Slack, iMessage). After deploying, swap the two
-       image paths below for the absolute URL, e.g. https://your-domain/assets/og-cover.png -->
+  <!-- Link preview (LinkedIn, Slack, iMessage). They need the image's full address -->
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="WashU Journal of Economics" />
   <meta property="og:title" content="Fragmented Governance and School Funding Inequality in St. Louis - WUJOE" />
   <meta property="og:description" content="Oleks Zolochevskyi and Nikki Zheng examine how governmental fragmentation, racial segregation, and unequal local, state, and federal funding shape school inequality across St. Louis." />
-  <meta property="og:image" content="../assets/og-cover.png" />
+  <meta property="og:image" content="https://www.wujoe.org/assets/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="WashU Journal of Economics" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Fragmented Governance and School Funding Inequality in St. Louis - WUJOE" />
   <meta name="twitter:description" content="Oleks Zolochevskyi and Nikki Zheng examine how governmental fragmentation, racial segregation, and unequal local, state, and federal funding shape school inequality across St. Louis." />
-  <meta name="twitter:image" content="../assets/og-cover.png" />
+  <meta name="twitter:image" content="https://www.wujoe.org/assets/og-cover.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../styles.css?v=71347a96" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=22be9902" />
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg" />
-  <script src="../script.js?v=c184b61f" defer></script>
+  <script src="../script.js?v=fd86ca5a" defer></script>
 </head>
 <body>
 
@@ -36,7 +35,7 @@
   <!-- Navigation -->
   <header class="nav">
     <div class="container nav-inner">
-      <a href="../index.html" class="brand" aria-label="Washington University Journal of Economics - Home">
+      <a href="../index.html" class="brand" aria-label="WashU Journal of Economics - Home">
         <svg class="brand-marks" viewBox="0 0 571 635" fill="none" aria-hidden="true">
           <g fill="none" stroke-width="30" stroke-linecap="square" stroke-linejoin="miter">
             <path class="mk-gold" d="M205 208 L18 323 L171 403"/>
@@ -50,175 +49,201 @@
           <span class="b-econ">Economics</span>
         </span>
       </a>
-      <nav>
-        <ul class="nav-links">
+      <nav aria-label="Main">
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="nav-menu">
           <li><a href="../index.html">Home</a></li>
           <li><a href="../articles.html" class="active">Articles</a></li>
+          <li><a href="../index.html#about">About</a></li>
           <li><a href="../leadership.html">Leadership</a></li>
         </ul>
       </nav>
-      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
     </div>
   </header>
 
-  <div class="paper-layout" id="main">
+  <main id="main">
 
-    <!-- Sticky table of contents -->
-    <aside class="paper-toc" aria-label="Table of contents">
-      <p class="toc-label">In this article</p>
-      <ul>
-        <li><a href="#unequal-funding" class="active">1. Unequal Funding</a></li>
-        <li><a href="#local">2. Local Funding</a></li>
-        <li><a href="#state">3. State Funding</a></li>
-        <li><a href="#federal">4. Federal Funding</a></li>
-        <li><a href="#conclusion">5. Conclusion</a></li>
-      </ul>
-    </aside>
-
-    <main class="paper-main">
-
-      <!-- Header -->
-      <header class="paper-head reveal">
+    <!-- Header -->
+    <header class="paper-head on-navy">
+      <div class="container">
         <nav class="crumbs" aria-label="Breadcrumb">
           <a href="../index.html">Home</a>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           <a href="../articles.html">Articles</a>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
-          <span class="here">School Funding Inequality in St. Louis</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          <span class="here" aria-current="page">School Funding Inequality in St.&nbsp;Louis</span>
         </nav>
-        <span class="tag">St. Louis Economy / Education</span>
-        <h1>Fragmented Governance and School Funding Inequality in St. Louis</h1>
+        <span class="tag">St.&nbsp;Louis Economy / Education</span>
+        <h1>Fragmented Governance and School Funding Inequality in St.&nbsp;Louis</h1>
+        <div class="rule" aria-hidden="true"><span></span></div>
         <div class="paper-authors">
           <span>Oleks Zolochevskyi</span>
           <span class="amp">and</span>
           <span>Nikki Zheng</span>
         </div>
-        <p class="paper-affil">Washington University in St. Louis.</p>
+        <p class="paper-affil">Washington University in St.&nbsp;Louis.</p>
         <div class="paper-meta">
           <span class="m-item">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
             May 17, 2026
           </span>
         </div>
-      </header>
-
-      <!-- Hero image -->
-      <div class="paper-hero-img reveal">
-        <img src="../assets/topics/school-funding.jpg?v=7b87e75f" alt="Illustration of a one-room schoolhouse used as a coin bank, with a coin dropping into a slot in its roof" loading="lazy" />
       </div>
+    </header>
 
-      <!-- Abstract -->
-      <section class="abstract reveal">
-        <p class="a-label">Abstract</p>
-        <p>
-          The combined St. Louis city-county region contains 115 local governments, 91 municipalities, 81 municipal courts, 60 police departments, 43 fire protection districts, and 65 school districts. This fragmented governance has contributed to a fragmented educational landscape. School inequality in St. Louis is not only a product of governmental fragmentation, but also the result of racial segregation and poverty isolation, both of which are regional problems.
-        </p>
-      </section>
+    <div class="paper-layout">
 
-      <div class="keywords reveal">
-        <span class="kw">School finance</span>
-        <span class="kw">Governmental fragmentation</span>
-        <span class="kw">Missouri Foundation Formula</span>
-        <span class="kw">Educational equity</span>
-        <span class="kw">City-county merger</span>
-      </div>
+      <!-- Sticky table of contents -->
+      <aside class="paper-toc" aria-label="Table of contents">
+        <p class="toc-label">In this article</p>
+        <ul id="toc-list">
+          <li><a href="#unequal-funding" class="active">1. Unequal Funding</a></li>
+          <li><a href="#local">2. Local Funding</a></li>
+          <li><a href="#state">3. State Funding</a></li>
+          <li><a href="#federal">4. Federal Funding</a></li>
+          <li><a href="#conclusion">5. Conclusion</a></li>
+        </ul>
+      </aside>
 
-      <div class="paper-body">
+      <article class="paper-main">
 
-        <!-- 1. Unequal Funding -->
-        <section class="paper-section reveal" id="unequal-funding">
-          <h2>1. Unequal Funding</h2>
+
+        <!-- Hero image -->
+        <div class="paper-hero-img reveal">
+          <img src="../assets/topics/school-funding.jpg?v=7b87e75f" alt="Illustration of a one-room schoolhouse used as a coin bank, with a coin dropping into a slot in its roof" />
+        </div>
+
+        <!-- Abstract -->
+        <section class="abstract reveal">
+          <p class="a-label">Abstract</p>
           <p>
-            Educational funding is also distributed unequally. From 2018 to 2019, majority-White districts on average received $1,698 more and spent $2,076 more per pupil than majority-Black districts. The highest-spending majority-White districts, including Clayton and Ladue, spent $8,412 more per student than the highest-spending majority-Black districts, such as St. Louis Public Schools and Ferguson-Florissant, and about $18,000 more per student than the lowest-spending districts, such as Riverview Gardens. These figures reveal substantial disparities in educational resources between White and Black districts, arising from differences in local, state, and federal funding.
-          </p>
-
-          <div class="stat-row reveal">
-            <div class="stat"><span class="num">$2,076</span><span class="lbl">More spent per pupil in majority-White than majority-Black districts, 2018&ndash;2019</span></div>
-            <div class="stat"><span class="num">$18,000</span><span class="lbl">Per-student gap between the highest-spending White districts and the lowest-spending districts</span></div>
-            <div class="stat"><span class="num">82% vs 58%</span><span class="lbl">Share of funding from local sources, majority-White vs majority-Black districts</span></div>
-          </div>
-        </section>
-
-        <!-- 2. Local Funding -->
-        <section class="paper-section reveal" id="local">
-          <h2>2. Local Funding</h2>
-          <p>
-            More specifically, local funding, which makes up the largest share of education funding in Missouri, comes primarily from taxes on residences, farms, and businesses. Another source is sales tax, including state-assessed railroad and utility taxes. However, these funding sources are not distributed equitably across districts because they depend heavily on differences in property wealth. In practice, districts with lower property wealth often have greater educational needs but receive less local funding, making the system regressive. For example, majority-White districts received about 82% of their funding from local sources, compared with 58% for majority-Black districts.
+            The combined St. Louis city-county region contains 115 local governments, 91 municipalities, 81 municipal courts, 60 police departments, 43 fire protection districts, and 65 school districts. This fragmented governance has contributed to a fragmented educational landscape. School inequality in St. Louis is not only a product of governmental fragmentation, but also the result of racial segregation and poverty isolation, both of which are regional problems.
           </p>
         </section>
 
-        <!-- 3. State Funding -->
-        <section class="paper-section reveal" id="state">
-          <h2>3. State Funding and the Foundation Formula</h2>
-          <p>
-            State funding, which accounts for about 30% of education funding, is also limited in its equalizing effect and can be unstable. Under the Missouri Foundation Formula, the amount a district receives from the state is determined by factors such as weighted average daily attendance, the cost of educating one student, cost-of-living adjustments, and local funding capacity, defined as "local effort." Because local resources are included as one of the components in calculating state aid, state funding can become unstable and insufficient, which makes long-term planning more difficult, especially for higher-need districts that depend more heavily on state support. In terms of the merger proposal, reunification could improve regional coordination, but unless education funding rules are also changed to address the gap between local and state funding across districts, unequal educational opportunity would likely remain.
-          </p>
-        </section>
+        <div class="keywords reveal">
+          <span class="kw">School finance</span>
+          <span class="kw">Governmental fragmentation</span>
+          <span class="kw">Missouri Foundation Formula</span>
+          <span class="kw">Educational equity</span>
+          <span class="kw">City-county merger</span>
+        </div>
 
-        <!-- 4. Federal Funding -->
-        <section class="paper-section reveal" id="federal">
-          <h2>4. Federal Funding</h2>
-          <p>
-            Finally, federal funds serve mainly as supplements to state and local funding and are intended to support specific groups of students, such as low-income students, students with disabilities, and English language learners. As a result, federal funding alone cannot correct the deeper inequities created by unequal local funding.
-          </p>
-        </section>
+        <div class="paper-body">
 
-        <!-- 5. Conclusion -->
-        <section class="paper-section reveal" id="conclusion">
-          <h2>5. Conclusion</h2>
-          <p>
-            In summary, historical records show that school inequality in St. Louis has deep roots in racial segregation and unequal access to resources. Therefore, merger alone would not eliminate funding inequality unless it is accompanied by school-finance reform aimed at reducing the major disparities in resources across districts.
-          </p>
-        </section>
+          <!-- 1. Unequal Funding -->
+          <section class="paper-section reveal" id="unequal-funding">
+            <h2>1. Unequal Funding</h2>
+            <p>
+              Educational funding is also distributed unequally. From 2018 to 2019, majority-White districts on average received $1,698 more and spent $2,076 more per pupil than majority-Black districts. The highest-spending majority-White districts, including Clayton and Ladue, spent $8,412 more per student than the highest-spending majority-Black districts, such as St. Louis Public Schools and Ferguson-Florissant, and about $18,000 more per student than the lowest-spending districts, such as Riverview Gardens. These figures reveal substantial disparities in educational resources between White and Black districts, arising from differences in local, state, and federal funding.
+            </p>
+
+            <div class="stat-row reveal">
+              <div class="stat"><span class="num">$2,076</span><span class="lbl">More spent per pupil in majority-White than majority-Black districts, 2018&ndash;2019</span></div>
+              <div class="stat"><span class="num">$18,000</span><span class="lbl">Per-student gap between the highest-spending White districts and the lowest-spending districts</span></div>
+              <div class="stat"><span class="num">82% vs 58%</span><span class="lbl">Share of funding from local sources, majority-White vs majority-Black districts</span></div>
+            </div>
+          </section>
+
+          <!-- 2. Local Funding -->
+          <section class="paper-section reveal" id="local">
+            <h2>2. Local Funding</h2>
+            <p>
+              More specifically, local funding, which makes up the largest share of education funding in Missouri, comes primarily from taxes on residences, farms, and businesses. Another source is sales tax, including state-assessed railroad and utility taxes. However, these funding sources are not distributed equitably across districts because they depend heavily on differences in property wealth. In practice, districts with lower property wealth often have greater educational needs but receive less local funding, making the system regressive. For example, majority-White districts received about 82% of their funding from local sources, compared with 58% for majority-Black districts.
+            </p>
+          </section>
+
+          <!-- 3. State Funding -->
+          <section class="paper-section reveal" id="state">
+            <h2>3. State Funding and the Foundation Formula</h2>
+            <p>
+              State funding, which accounts for about 30% of education funding, is also limited in its equalizing effect and can be unstable. Under the Missouri Foundation Formula, the amount a district receives from the state is determined by factors such as weighted average daily attendance, the cost of educating one student, cost-of-living adjustments, and local funding capacity, defined as "local effort." Because local resources are included as one of the components in calculating state aid, state funding can become unstable and insufficient, which makes long-term planning more difficult, especially for higher-need districts that depend more heavily on state support. In terms of the merger proposal, reunification could improve regional coordination, but unless education funding rules are also changed to address the gap between local and state funding across districts, unequal educational opportunity would likely remain.
+            </p>
+          </section>
+
+          <!-- 4. Federal Funding -->
+          <section class="paper-section reveal" id="federal">
+            <h2>4. Federal Funding</h2>
+            <p>
+              Finally, federal funds serve mainly as supplements to state and local funding and are intended to support specific groups of students, such as low-income students, students with disabilities, and English language learners. As a result, federal funding alone cannot correct the deeper inequities created by unequal local funding.
+            </p>
+          </section>
+
+          <!-- 5. Conclusion -->
+          <section class="paper-section reveal" id="conclusion">
+            <h2>5. Conclusion</h2>
+            <p>
+              In summary, historical records show that school inequality in St. Louis has deep roots in racial segregation and unequal access to resources. Therefore, merger alone would not eliminate funding inequality unless it is accompanied by school-finance reform aimed at reducing the major disparities in resources across districts.
+            </p>
+          </section>
 
 
-      </div>
-    </main>
-  </div>
+        </div>
 
-  <!-- Related articles -->
-  <section class="section" style="background: var(--paper-warm);">
-    <div class="container">
-      <div class="reveal" style="display: flex; justify-content: space-between; align-items: baseline; gap: 2rem; margin-bottom: var(--gap-4); flex-wrap: wrap;">
-        <h2 style="max-width: 22ch;">Related reviews.</h2>
-        <a href="../articles.html" class="btn-link">
-          Browse all articles
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-
-      <div class="gallery reveal-stagger">
-        <a href="hb3231-st-louis.html" class="article-card">
-          <div class="thumb"><img src="../assets/topics/hb3231.jpg?v=6cee1e7c" alt="The downtown St. Louis skyline at sunset, with the Gateway Arch rising behind the office towers and a wooded ridge in the foreground" loading="lazy" /></div>
-          <div class="body">
-            <span class="tag">St. Louis Economy</span>
-            <h3>The Space and Place of St. Louis: The Economic Impact of HB 3231</h3>
-            <p class="byline"><span class="author">Suri Li and Harper Rowden</span><span class="dot"></span><span>May 31, 2026</span></p>
-          </div>
-        </a>
-
-        <a href="ai-midwestern-markets.html" class="article-card">
-          <div class="thumb"><img src="../assets/topics/ai-midwest.jpg?v=e0f34d12" alt="Painting of a towering cumulonimbus storm cloud rising over flat Midwestern farmland, with ploughed furrows leading to a distant treeline" loading="lazy" /></div>
-          <div class="body">
-            <span class="tag">Technology and Growth</span>
-            <h3>How the Midwest Economy Can Benefit From Artificial Intelligence</h3>
-            <p class="byline"><span class="author">Sara Izhar and Josh Goodglick</span><span class="dot"></span><span>June 7, 2026</span></p>
-          </div>
-        </a>
-
-        <a href="stablecoin-digital-dollarization.html" class="article-card">
-          <div class="thumb"><img src="../assets/topics/stablecoin.jpg?v=3f3365f6" alt="Illustration of a Tether stablecoin token balanced on a US dollar coin" loading="lazy" /></div>
-          <div class="body">
-            <span class="tag">Crypto-Asset Economy</span>
-            <h3>The Advent of Digital Dollarization: Stablecoins, Foreign Economies, and Banking</h3>
-            <p class="byline"><span class="author">Jack Powers and John Haase</span><span class="dot"></span><span>June 21, 2026</span></p>
-          </div>
-        </a>
-      </div>
+      </article>
     </div>
-  </section>
+
+    <!-- Related articles -->
+    <section class="section section-warm">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Related reviews.</h2>
+          <div class="rule" aria-hidden="true"><span></span></div>
+        </div>
+
+        <div class="gallery gallery-set reveal-stagger">
+          <a href="hb3231-st-louis.html" class="article-card">
+            <div class="thumb">
+              <img src="../assets/topics/hb3231.jpg?v=6cee1e7c" alt="The downtown St. Louis skyline at sunset, with the Gateway Arch rising behind the office towers and a wooded ridge in the foreground" loading="lazy" />
+              <span class="tag">St.&nbsp;Louis Economy</span>
+            </div>
+            <div class="body">
+              <h3>The Space and Place of St.&nbsp;Louis: The Economic Impact of HB&nbsp;3231</h3>
+              <p class="byline">
+                <span class="author">Suri Li and Harper Rowden</span>
+                <span class="date">May 31, 2026</span>
+              </p>
+            </div>
+          </a>
+
+          <a href="ai-midwestern-markets.html" class="article-card" style="--zoom: 1.68; --focus: 50% 70%;">
+            <div class="thumb">
+              <img src="../assets/topics/ai-midwest.jpg?v=e0f34d12" alt="Painting of a towering cumulonimbus storm cloud rising over flat Midwestern farmland, with ploughed furrows leading to a distant treeline" loading="lazy" />
+              <span class="tag">Technology and Growth</span>
+            </div>
+            <div class="body">
+              <h3>How the Midwest Economy Can Benefit From Artificial Intelligence</h3>
+              <p class="byline">
+                <span class="author">Sara Izhar and Josh Goodglick</span>
+                <span class="date">June 7, 2026</span>
+              </p>
+            </div>
+          </a>
+
+          <a href="stablecoin-digital-dollarization.html" class="article-card">
+            <div class="thumb">
+              <img src="../assets/topics/stablecoin.jpg?v=3f3365f6" alt="Illustration of a Tether stablecoin token balanced on a US dollar coin" loading="lazy" />
+              <span class="tag">Crypto-Asset Economy</span>
+            </div>
+            <div class="body">
+              <h3>The Advent of Digital Dollarization: Stablecoins, Foreign Economies, and Banking</h3>
+              <p class="byline">
+                <span class="author">Jack Powers and John Haase</span>
+                <span class="date">June 21, 2026</span>
+              </p>
+            </div>
+          </a>
+        </div>
+
+        <div class="section-foot reveal">
+          <a href="../articles.html" class="btn btn-ghost">Browse all articles</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
@@ -239,21 +264,34 @@
               <span class="b-econ">Economics</span>
             </span>
           </a>
-          <p>An undergraduate review of the St. Louis, national, and international economy, published at Washington University in St. Louis since 2026.</p>
+          <p>An undergraduate review of the St.&nbsp;Louis, national, and international economy, published at Washington University in St.&nbsp;Louis since 2026.</p>
         </div>
         <div>
-          <h4>The Journal</h4>
+          <h2>Explore</h2>
           <ul>
+            <li><a href="../index.html">Home</a></li>
             <li><a href="../articles.html">All articles</a></li>
+            <li><a href="../index.html#about">About the Journal</a></li>
             <li><a href="../leadership.html">The team</a></li>
           </ul>
         </div>
         <div>
-          <h4>Contact</h4>
+          <h2>Topics</h2>
+          <ul>
+            <li><a href="../articles.html?topic=stlouis#results">St.&nbsp;Louis Economy</a></li>
+            <li><a href="../articles.html?topic=fiscal#results">Fiscal Policy</a></li>
+            <li><a href="../articles.html?topic=monetary#results">Monetary Policy</a></li>
+            <li><a href="../articles.html?topic=labor#results">Labor Markets</a></li>
+            <li><a href="../articles.html?topic=banking#results">Banking and Finance</a></li>
+            <li><a href="../articles.html?topic=inflation#results">Inflation</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h2>Contact</h2>
           <ul>
             <li><a href="mailto:wujoe@wustl.edu">wujoe@wustl.edu</a></li>
             <li>School of Arts and Sciences</li>
-            <li>St. Louis, Missouri</li>
+            <li>St.&nbsp;Louis, Missouri</li>
           </ul>
         </div>
       </div>
@@ -264,17 +302,6 @@
     </div>
   </footer>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lb-close" aria-label="Close">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <figure>
-      <img src="" alt="" />
-      <div class="lb-caption"></div>
-    </figure>
-  </div>
-
-  <script src="paper.js?v=24be9a8e"></script>
+  <script src="paper.js?v=20c7bddd"></script>
 </body>
 </html>
