@@ -1275,8 +1275,8 @@ p { margin: 0 0 1em; }
 .references[open] .chev { transform: rotate(180deg); }
 .references ol { display: grid; gap: 0.9rem; margin: 1.4rem 0 0; padding-left: 1.6rem; }
 .references li { margin: 0; padding-left: 0.3rem; font-size: 0.9rem; line-height: 1.55; color: var(--mute); }
-.references li a { color: var(--navy); border-bottom: 1px solid var(--gold-line); word-break: break-word; }
-.references li a:hover { border-bottom-color: var(--gold-deep); }
+.paper-body p a, .references li a { color: var(--navy); border-bottom: 1px solid var(--gold-line); word-break: break-word; }
+.paper-body p a:hover, .references li a:hover { border-bottom-color: var(--gold-deep); }
 
 .paper-credit { grid-column: 2; margin: 2.5rem 0 0; font-size: 0.82rem; line-height: 1.55; color: var(--mute); }
 .paper-credit a { color: var(--navy); border-bottom: 1px solid var(--gold-line); }

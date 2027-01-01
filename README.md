@@ -140,8 +140,10 @@ change it there too.
 `assets/topics/hb3231.jpg` is a photograph of the St. Louis skyline. Confirm the
 Journal has permission to publish it if it is not the Journal's own.
 
-Two covers come from Wikimedia Commons and are free to use without credit:
+Three covers come from Wikimedia Commons and are free to use without credit:
 
+- `assets/topics/sports-betting.jpg` — "Stadium Seating", Velo City STL, 2012,
+  CC0. https://commons.wikimedia.org/wiki/File:Stadium_Seating.jpg
 - `assets/topics/stl-zoning-reform.jpg` — "Row of houses on an unidentified
   street", Missouri History Museum, taken 1900–1920, public domain. The museum
   names neither the street nor the city, so do not caption it as a real place.

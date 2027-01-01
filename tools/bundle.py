@@ -42,6 +42,7 @@ ROUTES = [                       # slug, source file, nav label it activates
     ("home",       "index.html",                                     "Home"),
     ("articles",   "articles.html",                                  "Articles"),
     ("leadership", "leadership.html",                                "Leadership"),
+    ("betting",    "articles/missouri-sports-betting.html",          "Articles"),
     ("zoning",     "articles/stl-zoning-reform.html",                "Articles"),
     ("ai-jobs",    "articles/ai-knowledge-workers.html",             "Articles"),
     ("stablecoin", "articles/stablecoin-digital-dollarization.html", "Articles"),
